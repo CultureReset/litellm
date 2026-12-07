@@ -1,11 +1,24 @@
-> **CultureReset fork of [BerriAI/litellm](https://github.com/BerriAI/litellm).** An AI gateway that calls 100+ model APIs in the OpenAI format, with cost tracking, guardrails, load balancing and logging.
->
-> - **Why it is here:** Source reference for the model gateway NODE uses.
-> - **Does anything run from it:** No. NODE runs the official LiteLLM release, not a build of this fork.
-> - **Changes:** The default branch has no CultureReset commits; it is upstream as of the last sync.
-> - **License:** see upstream; this fork does not change it. For updates and issues, use [upstream](https://github.com/BerriAI/litellm).
->
-> The upstream README follows unchanged.
+## About this copy (CultureReset)
+
+This is CultureReset's fork of [BerriAI/litellm](https://github.com/BerriAI/litellm). An AI gateway that calls 100+ model APIs in the OpenAI format, with cost tracking, guardrails, load balancing and logging.
+
+- **Why it is here:** Source reference for the model gateway NODE uses.
+- **Does anything run from it:** No. NODE runs the official LiteLLM release, not a build of this fork.
+- **License:** see upstream; this fork does not change it.
+
+### What this fork changes
+
+Compared with upstream `main` (checked 2026-12-07), the default branch `main` has 1 CultureReset commit and is 2597 upstream commits behind:
+
+- `3ad4d98` (2026-11-11) "docs: add a clear README of what this repo is and how it works". This added an 11-line "CultureReset fork" banner at the top of `README.md`. No code, config or other files changed. This section replaces that banner.
+
+The default branch has **no code changes**. Everything below this section is upstream's code and README as of the last sync.
+
+- Branch `ai-stack-adapter-2026-11-07` has 2 CultureReset commits (`8396b77` and `7b40bb1`, both 2026-11-08). They add a `portable/` folder only, with no LiteLLM source changes: `install.sh` (modes `--preflight`, `--dry-run` (default), `--prepare`, `--verify`, and `--activate --yes`, which also needs `AI_STACK_ACTIVATE=1`), `component.env` (name, port 4000, health URL `http://127.0.0.1:4000/health/liveliness`, secret names), `templates/compose.yml` (Postgres 16 plus the official `ghcr.io/berriai/litellm:v1.105.1` image, both pinned by digest and bound to 127.0.0.1, with LiteLLM on port 4000 and Postgres on 5433), `templates/config.yaml.example` (an empty `model_list`) and `templates/litellm.env.example`. The owner has to set these secrets, by name only: `LITELLM_MASTER_KEY`, `LITELLM_SALT_KEY` and `POSTGRES_PASSWORD`. The branch's own README says the real start was never tested, because the build host had no Docker. The other ~4,470 branches are upstream's branches, carried over by the fork.
+
+**Last month (since 2026-11-07):** `3ad4d98` 2026-11-11 docs: add a clear README of what this repo is and how it works.
+
+For updates and issues, use [upstream](https://github.com/BerriAI/litellm). The upstream README follows unchanged.
 
 ---
 
